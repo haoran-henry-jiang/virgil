@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Latin Lit. IGCSE!!</title>
+<title>Latin Literature Paper 2 Trainer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>
@@ -120,7 +120,7 @@ h1{font-family:var(--f-latin);font-weight:600;font-size:1.6rem;letter-spacing:.0
 .hint-pos{margin-left:4px;color:var(--muted);font:500 .72rem/1.2 var(--f-ui);vertical-align:super;white-space:nowrap}
 .hint-close{border:0;background:transparent;color:var(--muted);font-size:1.2rem;line-height:1;padding:0 3px;border-radius:3px}
 .hint-close:hover{background:var(--accent-soft);color:var(--ink)}
-.hint-tip{max-width:110px;padding-top:5px;color:var(--muted);font-size:.72rem;line-height:1.3}
+.hint-tip{max-width:130px;padding-top:5px;color:var(--muted);font-size:.72rem;line-height:1.3}
 .hint .hw{font-family:var(--f-latin);font-size:1.25rem;font-style:italic}
 .hint .none{color:var(--muted)}
 .hint .rev{padding:8px 10px;border-radius:4px;background:var(--bronze-soft);border-left:3px solid var(--bronze)}
@@ -163,10 +163,10 @@ details>div{margin-top:8px}
     <h1>Latin iGCSE paper 2 helper</h1>
     <div class="top-controls">
       <select class="palette" id="palette" aria-label="Colour scheme">
-        <option value="green">Green</option><option value="blue">Blue</option><option value="violet">Violet</option><option value="rose">Rose</option>
+        <option value="green">Green</option><option value="blue">Sky blue</option><option value="violet">Lavender</option><option value="rose">Rose</option>
       </select>
       <select class="palette" id="theme" aria-label="Appearance">
-        <option value="system">System</option><option value="light">Light</option><option value="grey">Grey</option><option value="dark">Dark</option>
+        <option value="system">System</option><option value="light">Light</option><option value="grey">Grey (low contrast)</option><option value="dark">Dark</option>
       </select>
     </div>
   </header>
@@ -435,7 +435,7 @@ notes:["ANAPHORA: ut illi villa, ut domus pateat. ANTITHESIS: non solum delicias
 modelBy:"claude"}
 ];
 const STYLE_NOTES = [
- ["Nero","Shameless and scheming. Kills his mother simply because she is praegravem (annoying). Deceives her by pretending reconciliation (ferendas parentium iracundias et placandum animum dictitans, excepit manu et complexu ducitque Baulos). A hint of regret: eyes and chest, last sight of his mother held back even his fierce spirit (ferum animum)."],
+ ["Nero","Shameless and scheming. Kills his mother simply because she is praegravem (annoying). Deceives her by pretending reconciliation (ferendas parentium iracundias et placandum animum dictitans, excepit manu et complexu ducitque Baulos). A hint of regret: clinging to eyes and chest, last sight of his mother held back even his fierce spirit (ferum animum)."],
  ["Agrippina","Far from angelic: Nero cannot use poison because she used it on Britannicus; she is alert (adversus insidias intentae). Has some feeling for her son, shown in her willingness to meet him. Tough: she survives murder."],
  ["Anicetus","Strong case for how to kill her; perfect candidate: libertus, classi apud Misenum praefectus et pueritiae Neronis educator ac mutuis odiis Agrippinae invisus."],
  ["Sallust: Caesar and Cato","Antithesis for a balanced portrait. The amount of glory is the same but the type is different (alia alii, polyptoton). Caesar is kind and forgiving; Cato is strict."],
@@ -729,7 +729,7 @@ function glintLatinWord(li, ti){
   word.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'center'});
   void word.offsetWidth;
   word.classList.add('glint');
-  glintTimer = setTimeout(()=>{ word.classList.remove('glint'); glintTimer = null; }, 1300);
+  glintTimer = setTimeout(()=>{ word.classList.remove('glint'); glintTimer = null; }, 1500);
 }
 
 /* ---------- navigation ---------- */
