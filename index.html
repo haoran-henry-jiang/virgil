@@ -9,6 +9,7 @@
   --accent:#1d6a5c; --accent-ink:#ffffff; --accent-soft:#d8e9e3;
   --bronze:#85571a; --bronze-soft:#efe3c8;
   --good:#2b7849; --good-soft:#d8ecde; --warn:#8f6200; --warn-soft:#f6e8c4; --bad:#ad372a; --bad-soft:#f6dbd6;
+  --latin-scale:1;
   --f-ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-latin:"Source Serif 4",Georgia,"Times New Roman",serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -47,6 +48,11 @@ h1,h2,h3,p{margin:0}
 .top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
 h1{font-family:var(--f-latin);font-weight:600;font-size:1.6rem;letter-spacing:.01em;text-wrap:balance}
 .top-controls{display:flex;gap:6px;align-items:center}
+.size-controls{display:flex;gap:3px}
+.size-btn{width:34px;height:34px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink)}
+.size-btn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.size-btn:disabled{opacity:.45;cursor:default}
+.size-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .palette{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:5px 8px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tab{display:grid;gap:2px;text-align:left;padding:12px 14px;border:1px solid var(--line);background:var(--surface);border-radius:6px;min-width:0}
@@ -88,8 +94,10 @@ h1{font-family:var(--f-latin);font-weight:600;font-size:1.6rem;letter-spacing:.0
 .card-head h2{font-family:var(--f-latin);font-size:1.4rem;font-weight:600;margin-top:2px}
 .gist{color:var(--muted);font-size:.9rem;margin-top:2px}
 .latin{background:var(--raised);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:14px 12px;display:grid;gap:2px;min-width:0}
+.latin-layout{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;min-width:0}
+.latin-tools{display:flex;justify-content:flex-end}
 .heading{font-family:var(--f-latin);font-variant:small-caps;letter-spacing:.04em;color:var(--muted);margin-bottom:4px}
-.ln{display:grid;grid-template-columns:34px 1fr;align-items:baseline;font-family:var(--f-latin);font-size:1.2rem;line-height:1.95;min-width:0}
+.ln{display:grid;grid-template-columns:34px 1fr;align-items:baseline;font-family:var(--f-latin);font-size:calc(1.2rem * var(--latin-scale));line-height:1.95;min-width:0}
 .ln.prose{grid-template-columns:1fr;line-height:2.05;margin-bottom:6px}
 .no{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);text-align:right;padding-right:10px}
 .tx{min-width:0;overflow-wrap:anywhere}
@@ -100,9 +108,18 @@ h1{font-family:var(--f-latin);font-weight:600;font-size:1.6rem;letter-spacing:.0
 .w.ok{background:var(--good-soft)}
 .w.num{background:var(--warn-soft);border-bottom:2px dashed var(--warn)}
 .w.miss{border-bottom:2px wavy var(--bad)}
+.w.glint{background-color:var(--bronze-soft)}
+.mistake-link{all:unset;display:block;width:100%;padding:2px 0;border-radius:3px;text-align:left;cursor:pointer}
+.mistake-link:hover{background:var(--accent-soft)}
+.mistake-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@keyframes latin-glint{from{background-position:100% 0}to{background-position:-100% 0}}
 .hint-area{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}
 .hint{border:1px dashed var(--line);border-radius:4px;padding:10px;display:grid;gap:8px;align-content:start;background:var(--bg)}
 .hint:empty{display:none}
+.hint-head{display:flex;align-items:start;justify-content:space-between;gap:8px}
+.hint-pos{margin-left:4px;color:var(--muted);font:500 .72rem/1.2 var(--f-ui);vertical-align:super;white-space:nowrap}
+.hint-close{border:0;background:transparent;color:var(--muted);font-size:1.2rem;line-height:1;padding:0 3px;border-radius:3px}
+.hint-close:hover{background:var(--accent-soft);color:var(--ink)}
 .hint-tip{max-width:110px;padding-top:5px;color:var(--muted);font-size:.72rem;line-height:1.3}
 .hint .hw{font-family:var(--f-latin);font-size:1.25rem;font-style:italic}
 .hint .none{color:var(--muted)}
@@ -135,8 +152,11 @@ details summary{cursor:pointer;font-weight:600}
 details>div{margin-top:8px}
 .sn dt{font-weight:600;margin-top:10px} .sn dd{margin:2px 0 0;color:var(--muted)}
 .toast{font-size:.85rem;color:var(--good);min-height:1.2em}
-@media(max-width:520px){.ln{grid-template-columns:28px 1fr;font-size:1.1rem}.no{padding-right:6px}}
-@media(prefers-reduced-motion:no-preference){.bar i{transition:width .8s linear}}
+@media(max-width:520px){.ln{grid-template-columns:28px 1fr;font-size:calc(1.1rem * var(--latin-scale))}.no{padding-right:6px}}
+@media(prefers-reduced-motion:no-preference){
+  .bar i{transition:width .8s linear}
+  .w.glint{background-image:linear-gradient(110deg,transparent 35%,var(--accent-soft) 43%,var(--bronze-soft) 50%,var(--accent-soft) 57%,transparent 65%);background-size:250% 100%;animation:latin-glint 1.15s ease-out}
+}
 </style>
 <div class="wrap">
   <header class="top">
@@ -265,7 +285,7 @@ function checkAnswer(G, sec, answer){
       tokenStatus[li+':'+ti] = r.status;
       const sig = e.sig+'#'+e.flag;
       if(seen.has(sig)) return;
-      const rec = Object.assign({latin:tk.t, entry:e}, r);
+      const rec = Object.assign({latin:tk.t, entry:e, li, ti}, r);
       seen.set(sig, rec);
       res[r.status].push(rec);
     });
@@ -280,7 +300,7 @@ function checkAnswer(G, sec, answer){
     const keep = lis(mr.map(x=>x.u));
     const uRank = [...mr].map((x,i)=>({x,i})).sort((a,b)=>a.x.u-b.x.u).map((o,rank)=>({i:o.i,rank}));
     const rankOf = {}; uRank.forEach(o=>rankOf[o.i]=o.rank);
-    mr.forEach((x,i)=>{ if(!keep.has(i)) res.order.push({latin:x.r.latin, entry:x.r.entry, dir: rankOf[i] > i ? 'later' : 'earlier'}); });
+    mr.forEach((x,i)=>{ if(!keep.has(i)) res.order.push({latin:x.r.latin, entry:x.r.entry, li:x.r.li, ti:x.r.ti, dir: rankOf[i] > i ? 'later' : 'earlier'}); });
   }
   res.tokenStatus = tokenStatus;
   res.score = res.total ? Math.round(100*res.ok.length/res.total) : 0;
@@ -438,16 +458,29 @@ const TRACKS = {
 };
 const KEY = 'latin-lit-trainer-v1';
 function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
-let store = Object.assign({prog:{},bank:{},drafts:{},notes:{},sess:{},counts:{v:0,p:0},palette:'green',theme:'system'}, load());
+let store = Object.assign({prog:{},bank:{},drafts:{},notes:{},sess:{},counts:{v:0,p:0},palette:'green',theme:'system',latinScale:1}, load());
 const PALETTES = ['green','blue','violet','rose'];
+const LATIN_SCALE_MIN = 0.8, LATIN_SCALE_MAX = 1.5, LATIN_SCALE_STEP = 0.1;
 if(!PALETTES.includes(store.palette)) store.palette = 'green';
 if(!['system','light','grey','dark'].includes(store.theme)) store.theme = 'system';
+if(!Number.isFinite(store.latinScale) || store.latinScale < LATIN_SCALE_MIN || store.latinScale > LATIN_SCALE_MAX) store.latinScale = 1;
 document.documentElement.dataset.palette = store.palette;
 if(store.theme !== 'system') document.documentElement.dataset.theme = store.theme;
 let saveT = null;
 function save(){ clearTimeout(saveT); saveT = setTimeout(()=>{ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }, 150); }
+function applyLatinScale(){
+  document.documentElement.style.setProperty('--latin-scale', store.latinScale);
+  const smaller = $('#latin-smaller'), larger = $('#latin-larger');
+  if(smaller) smaller.disabled = store.latinScale <= LATIN_SCALE_MIN;
+  if(larger) larger.disabled = store.latinScale >= LATIN_SCALE_MAX;
+}
+function changeLatinScale(delta){
+  store.latinScale = Math.min(LATIN_SCALE_MAX, Math.max(LATIN_SCALE_MIN, Number((store.latinScale + delta).toFixed(1))));
+  applyLatinScale();
+  save();
+}
 
-let track, curId, hint = null, last = null, showModel = false, timer = {t:0, run:false, int:null};
+let track, curId, hint = null, last = null, showModel = false, glintTimer = null, timer = {t:0, run:false, int:null};
 
 function secById(id){ return SECTIONS[id[0]].find(s=>s.id===id); }
 function queue(t){
@@ -525,13 +558,34 @@ function renderStyle(){
 function renderChrome(){ renderTabs(); renderSession(); renderChips(); renderBank(); renderStyle(); }
 
 /* ---------- card ---------- */
+const PRONOUN_LEMMAS = new Set(['ego','tu','se','sui','is','hic','ille','iste','ipse','idem','qui','quis','quisquis','quisquam','quisque','uter','uterque','alter','alius','nullus','nemo','nihil','aliquis']);
+function partOfSpeech(e){
+  const parse = (e.parse||'').toLowerCase();
+  if(/\badv\b/.test(parse)) return 'adv.';
+  if(/\badj\b/.test(parse)) return 'adj.';
+  if(/\bconj\b/.test(parse)) return 'conj.';
+  if(/\bprep\b/.test(parse)) return 'prep.';
+  if(/\binterj\b/.test(parse)) return 'interj.';
+  if(/\b(?:pron|rel|indef pron)\b/.test(parse)) return 'pron.';
+  if(/\b(?:ptc|ppp)\b/.test(parse)) return 'part.';
+  if(/\b(?:imperative|inf|impf|perf|plpf|pres|fut|subj|ind|pass|dep|gerund|supine)\b|\b[123](?:sg|pl)\b/.test(parse)) return 'v.';
+  const lemma = /\(([^)]+)\)/.exec(e.meaning);
+  if(lemma && PRONOUN_LEMMAS.has(lemma[1].toLowerCase().split(/[ ,+]/)[0])) return 'pron.';
+  if(/\b(?:nom|gen|dat|acc|abl|voc|loc)\b/.test(parse)) return 'n.';
+  if(/\bindecl\b/.test(parse)) return 'indecl.';
+  if(/\babbr\b/.test(parse) || /^[A-Z]\.$/.test(e.form)) return 'abbr.';
+  return '';
+}
 function latinHTML(sec){
   const prose = sec.start == null;
   const head = sec.heading ? `<p class="heading">${h(sec.heading)}</p>` : '';
   return head + sec.lines.map((line, li)=>{
     const n = prose ? '' : (sec.start+li);
     const show = !prose && (li===0 || n%5===0);
-    const toks = tokenizeLine(line).map((tk,ti)=> tk.w ? `<button type="button" class="w" data-li="${li}" data-ti="${ti}">${h(tk.t)}</button>` : h(tk.t)).join('');
+    const toks = tokenizeLine(line).map((tk,ti)=>{
+      if(!tk.w) return h(tk.t);
+      return `<button type="button" class="w" data-li="${li}" data-ti="${ti}">${h(tk.t)}</button>`;
+    }).join('');
     return `<p class="ln ${prose?'prose':''}">${prose?'':`<span class="no">${show?n:''}</span>`}<span class="tx" lang="la">${toks}</span></p>`;
   }).join('');
 }
@@ -544,7 +598,19 @@ function renderCard(){
       <h2>${h(sec.title)}</h2>
       <p class="gist">${h(sec.gist)}${p?` · last result: ${['','shaky','getting there','secure'][p.rating]}`:''}</p>
     </div>
-    <div class="latin" id="latin">${latinHTML(sec)}</div>
+    <div class="latin-layout">
+      <div class="latin" id="latin">${latinHTML(sec)}</div>
+      <div class="latin-tools">
+        <div class="size-controls" role="group" aria-label="Latin text size">
+          <button type="button" class="size-btn" id="latin-smaller" data-act="latin-smaller" aria-label="Make Latin text smaller" title="Make Latin text smaller">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5"/></svg>
+          </button>
+          <button type="button" class="size-btn" id="latin-larger" data-act="latin-larger" aria-label="Make Latin text larger" title="Make Latin text larger">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5m-2.5-2.5v5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
     <div class="hint-area">
       <div class="hint" id="hint" aria-live="polite"></div>
       <p class="hint-tip">Click a Latin word for a hint.</p>
@@ -560,6 +626,7 @@ function renderCard(){
       </div>
     </div>
     <div id="results"></div>`;
+  applyLatinScale();
   const ans = $('#ans'); ans.value = store.drafts[sec.id] || ''; updCount();
   if(ans.value) {}
 }
@@ -573,9 +640,7 @@ function addBank(e, kind){
 }
 function showHint(li, ti){
   if(hint && hint.li===li && hint.ti===ti){
-    hint = null;
-    document.querySelectorAll('.w.sel').forEach(x=>x.classList.remove('sel'));
-    $('#hint').innerHTML = '';
+    closeHint();
     return;
   }
   const tip = $('.hint-tip'); if(tip) tip.hidden = true;
@@ -586,15 +651,23 @@ function showHint(li, ti){
   const btn = document.querySelector(`.w[data-li="${li}"][data-ti="${ti}"]`); if(btn) btn.classList.add('sel');
   renderHint();
 }
+function closeHint(){
+  hint = null;
+  document.querySelectorAll('.w.sel').forEach(x=>x.classList.remove('sel'));
+  $('#hint').innerHTML = '';
+  const tip = $('.hint-tip'); if(tip) tip.hidden = false;
+}
 function renderHint(){
   const el = $('#hint'); if(!hint){ return; }
   const e = hint.e;
+  const pos = e ? partOfSpeech(e) : '';
+  const head = `<div class="hint-head"><div class="hw">${h(hint.tok)}${pos?`<sup class="hint-pos">${h(pos)}</sup>`:''}</div><button type="button" class="hint-close" data-act="hintclose" aria-label="Close hint" title="Close hint">×</button></div>`;
   if(!e){
-    el.innerHTML = `<div class="hw">${h(hint.tok)}</div><p class="none">No stored hint for this form. Look it up: <a href="https://www.perseus.tufts.edu/hopper/morph?l=${encodeURIComponent(hint.tok.toLowerCase())}&amp;la=la" target="_blank" rel="noopener">Perseus word tool</a>.</p>`;
+    el.innerHTML = `${head}<p class="none">No stored hint for this form. Look it up: <a href="https://www.perseus.tufts.edu/hopper/morph?l=${encodeURIComponent(hint.tok.toLowerCase())}&amp;la=la" target="_blank" rel="noopener">Perseus word tool</a>.</p>`;
     return;
   }
   const parse = e.parse || '';
-  el.innerHTML = `<div class="hw">${h(hint.tok)}</div>
+  el.innerHTML = `${head}
     <div class="row"><button class="btn small" data-act="hg" ${hint.g?'disabled':''}>Grammar clue</button><button class="btn small" data-act="hm" ${hint.m?'disabled':''}>Meaning</button></div>
     ${hint.g?`<div class="rev"><small>Grammar</small>${h(parse||'See meaning')}</div>`:''}
     ${hint.m?`<div class="rev"><small>Meaning · added to revision list</small>${h(e.meaning)}</div>`:''}`;
@@ -614,16 +687,19 @@ function runCheck(){
   renderResults();
   out.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'});
 }
-function item(r, extra){ return `<li><i>${h(r.latin)}</i> → ${extra}</li>`; }
+function item(r, extra, mistake=false){
+  const content = `<i>${h(r.latin)}</i> → ${extra}`;
+  return `<li>${mistake?`<button type="button" class="mistake-link" data-li="${r.li}" data-ti="${r.ti}">${content}</button>`:content}</li>`;
+}
 function renderResults(){
   const sec = secById(curId), out = $('#results'), r = last;
   let html = '<div class="res">';
   if(r){
     const verdict = r.score>=90?'Strong. Fix the small points below.':r.score>=70?'Good base. A few words to fix.':r.score>=50?'Half there. Work through the red words.':'Lots to revisit. Use the hints, then try again.';
     html += `<div class="score"><div class="ring" aria-label="${r.score} percent">${r.score}%</div><div><b>${r.ok.length} of ${r.total} key words matched</b><p class="note">${verdict}</p></div></div>`;
-    if(r.miss.length) html += `<div class="fb miss"><h3><span>Vocabulary: not found in your answer</span><span>${r.miss.length}</span></h3><ul>${r.miss.map(m=>item(m, `<b>${h(m.entry.meaning)}</b> <small>${h(m.entry.parse||'')}</small>`)).join('')}</ul></div>`;
-    if(r.num.length) html += `<div class="fb num"><h3><span>Singular / plural</span><span>${r.num.length}</span></h3><ul>${r.num.map(m=>item(m, `${h(m.entry.parse||'')}: you wrote “${h(m.wrote)}”, use <b>“${h(m.expect)}”</b>`)).join('')}</ul></div>`;
-    if(r.order.length) html += `<div class="fb ord"><h3><span>Word order</span><span>${Math.min(r.order.length,6)}</span></h3><p class="why">These sit in a different place from the model. Fine if your English still follows the Latin clauses; check them anyway.</p><ul>${r.order.slice(0,6).map(m=>item(m, `appears <b>${m.dir}</b> in your answer than in the model <small>(${h(m.entry.meaning)})</small>`)).join('')}</ul></div>`;
+    if(r.miss.length) html += `<div class="fb miss"><h3><span>Vocabulary: not found in your answer</span><span>${r.miss.length}</span></h3><ul>${r.miss.map(m=>item(m, `<b>${h(m.entry.meaning)}</b> <small>${h(m.entry.parse||'')}</small>`, true)).join('')}</ul></div>`;
+    if(r.num.length) html += `<div class="fb num"><h3><span>Singular / plural</span><span>${r.num.length}</span></h3><ul>${r.num.map(m=>item(m, `${h(m.entry.parse||'')}: you wrote “${h(m.wrote)}”, use <b>“${h(m.expect)}”</b>`, true)).join('')}</ul></div>`;
+    if(r.order.length) html += `<div class="fb ord"><h3><span>Word order</span><span>${Math.min(r.order.length,6)}</span></h3><p class="why">These sit in a different place from the model. Fine if your English still follows the Latin clauses; check them anyway.</p><ul>${r.order.slice(0,6).map(m=>item(m, `appears <b>${m.dir}</b> in your answer than in the model <small>(${h(m.entry.meaning)})</small>`, true)).join('')}</ul></div>`;
     if(r.ok.length) html += `<details><summary>Matched (${r.ok.length})</summary><div class="fb okb"><ul>${r.ok.map(m=>item(m, `${h(m.entry.meaning)}`)).join('')}</ul></div></details>`;
   }
   if(showModel){
@@ -645,18 +721,33 @@ function rate(r){
   const t = $('#toast'); if(t) t.textContent = s.fin.length>=2 ? 'Saved. Session complete.' : 'Saved. Open your next section above.';
 }
 
+function glintLatinWord(li, ti){
+  const word = document.querySelector(`.w[data-li="${li}"][data-ti="${ti}"]`);
+  if(!word) return;
+  clearTimeout(glintTimer);
+  document.querySelectorAll('.w.glint').forEach(w=>w.classList.remove('glint'));
+  word.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'center'});
+  void word.offsetWidth;
+  word.classList.add('glint');
+  glintTimer = setTimeout(()=>{ word.classList.remove('glint'); glintTimer = null; }, 1300);
+}
+
 /* ---------- navigation ---------- */
 function openSection(id){ curId = id; track = id[0]; renderChrome(); renderCard(); }
 function setTrack(t){ track = t; openSection(nextSlot(t)); }
 
 document.addEventListener('click', ev=>{
   const t = ev.target.closest('button, a'); if(!t) return;
+  if(t.matches('.mistake-link')){ glintLatinWord(+t.dataset.li, +t.dataset.ti); return; }
   if(t.matches('.w')){ showHint(+t.dataset.li, +t.dataset.ti); return; }
   if(t.dataset.track){ setTrack(t.dataset.track); return; }
   if(t.dataset.sec){ openSection(t.dataset.sec); return; }
   if(t.dataset.bw){ const w = store.bank[t.dataset.bw]; if(w){ const open = t.classList.toggle('open'); t.textContent = open ? `${w.form}: ${w.m}` : w.form; } return; }
   if(t.dataset.r){ rate(+t.dataset.r); return; }
   switch(t.dataset.act){
+    case 'hintclose': closeHint(); break;
+    case 'latin-smaller': changeLatinScale(-LATIN_SCALE_STEP); break;
+    case 'latin-larger': changeLatinScale(LATIN_SCALE_STEP); break;
     case 'hg': hint.g = true; renderHint(); break;
     case 'hm': hint.m = true; if(hint.e) addBank(hint.e,'hint'); renderHint(); renderBank(); break;
     case 'check': runCheck(); break;
@@ -689,6 +780,7 @@ $('#theme').addEventListener('change', ev=>{
   save();
 });
 
+applyLatinScale();
 track = recommended();
 openSection(nextSlot(track));
 })();
